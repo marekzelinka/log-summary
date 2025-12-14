@@ -1,5 +1,9 @@
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
+
+FOOD_CSV = Path("food.csv")
+ACTIVITIES_CSV = Path("activities.csv")
 
 
 def today() -> str:
@@ -13,7 +17,7 @@ class Entry:
     date: str = field(default_factory=today)
 
 
-def append_entry(filename: str, entry: Entry) -> None:
+def append_entry(filename: Path, entry: Entry) -> None:
     with open(filename, "a") as f:
         f.write(f"{entry.date},{entry.description},{entry.calories}\n")
     print(
@@ -24,7 +28,7 @@ def append_entry(filename: str, entry: Entry) -> None:
 def run_day_summary(date: str) -> None:
     food: list[int] = []
     try:
-        with open("food.csv") as f:
+        with open(FOOD_CSV) as f:
             for line in f:
                 parts = line.strip().split(",")
                 if parts[0] == date:
@@ -34,7 +38,7 @@ def run_day_summary(date: str) -> None:
 
     activity: list[int] = []
     try:
-        with open("activities.csv") as f:
+        with open(ACTIVITIES_CSV) as f:
             for line in f:
                 parts = line.strip().split(",")
                 if parts[0] == date:
@@ -52,6 +56,6 @@ def run_day_summary(date: str) -> None:
     print(f"  ⚖️  Net:       {net} kcal")
 
 
-append_entry("food.csv", Entry("Banana", 100))
-append_entry("activities.csv", Entry("Running", 300))
+append_entry(FOOD_CSV, Entry("Banana", 100))
+append_entry(ACTIVITIES_CSV, Entry("Running", 300))
 run_day_summary(today())
