@@ -10,5 +10,5 @@ wheels/
 .venv
 
 # App specific
-activites.csv
+activities.csv
 food.csv
