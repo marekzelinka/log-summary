@@ -1,7 +1,12 @@
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Iterator
+
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s"
+)
 
 FOOD_CSV = Path("food.csv")
 ACTIVITIES_CSV = Path("activities.csv")
@@ -21,8 +26,8 @@ class Entry:
 def append_entry(filename: Path, entry: Entry) -> None:
     with open(filename, "a") as f:
         f.write(f"{entry.date},{entry.description},{entry.calories}\n")
-    print(
-        f"Appended entry: {entry.description} ({entry.calories} kcal) on {entry.date}"
+    logging.info(
+        f"Appended to {filename}: {entry.description} ({entry.calories} kcal) on {entry.date}"
     )
 
 
