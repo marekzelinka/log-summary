@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
+from typing import Iterator
 
 FOOD_CSV = Path("food.csv")
 ACTIVITIES_CSV = Path("activities.csv")
@@ -25,29 +26,19 @@ def append_entry(filename: Path, entry: Entry) -> None:
     )
 
 
+def read_entries(filename: Path) -> Iterator[Entry]:
+    with open(filename) as f:
+        for line in f:
+            parts = line.strip().split(",")
+            yield Entry(description=parts[1], calories=int(parts[2]), date=parts[0])
+
+
 def run_day_summary(date: str) -> None:
-    food: list[int] = []
-    try:
-        with open(FOOD_CSV) as f:
-            for line in f:
-                parts = line.strip().split(",")
-                if parts[0] == date:
-                    food.append(int(parts[2]))
-    except FileNotFoundError:
-        print("Could not read food.csv")
+    food = list[Entry](read_entries(FOOD_CSV))
+    activity = list[Entry](read_entries(ACTIVITIES_CSV))
 
-    activity: list[int] = []
-    try:
-        with open(ACTIVITIES_CSV) as f:
-            for line in f:
-                parts = line.strip().split(",")
-                if parts[0] == date:
-                    activity.append(int(parts[2]))
-    except FileNotFoundError:
-        print("Could not read activities.csv")
-
-    food_total = sum(food)
-    activity_total = sum(activity)
+    food_total = sum(entry.calories for entry in food if entry.date == date)
+    activity_total = sum(entry.calories for entry in activity if entry.date == date)
     net = food_total - activity_total
 
     print(f"\nSummary for {date}")
