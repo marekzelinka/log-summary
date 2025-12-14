@@ -5,9 +5,8 @@ from datetime import datetime
 def log_food(item, calories, date=None):
     if date is None:
         date = datetime.now().strftime("%Y-%m-%d")
-    f = open("food.csv", "a")
-    f.write(f"{date},{item},{calories}\n")
-    f.close()
+    with open("food.csv", "a") as f:
+        f.write(f"{date},{item},{calories}\n")
     print(f"Appended food: {item} ({calories} kcal) on {date}")
 
 
@@ -16,32 +15,29 @@ def log_activity(activity, calories_burned, date=None):
         from datetime import datetime
 
         date = datetime.now().strftime("%Y-%m-%d")
-    f = open("activities.csv", "a")
-    f.write(f"{date},{activity},{calories_burned}\n")
-    f.close()
+    with open("activities.csv", "a") as f:
+        f.write(f"{date},{activity},{calories_burned}\n")
     print(f"Appended activity: {activity} ({calories_burned} kcal) on {date}")
 
 
 def run_day_summary(date):
     food = []
     if os.path.exists("food.csv"):
-        f = open("food.csv")
-        for line in f:
-            parts = line.strip().split(",")
-            if parts[0] == date:
-                food.append(int(parts[2]))
-        f.close()
+        with open("food.csv") as f:
+            for line in f:
+                parts = line.strip().split(",")
+                if parts[0] == date:
+                    food.append(int(parts[2]))
     else:
         print("Could not read food.csv")
 
     activity = []
     if os.path.exists("activities.csv"):
-        f = open("activities.csv")
-        for line in f:
-            parts = line.strip().split(",")
-            if parts[0] == date:
-                activity.append(int(parts[2]))
-        f.close()
+        with open("activities.csv") as f:
+            for line in f:
+                parts = line.strip().split(",")
+                if parts[0] == date:
+                    activity.append(int(parts[2]))
     else:
         print("Could not read activities.csv")
 
