@@ -1,41 +1,40 @@
+import csv
 import logging
-from dataclasses import dataclass, field
-from datetime import datetime
 from pathlib import Path
 from typing import Iterator
+
+from config import ACTIVITIES_CSV, FOOD_CSV
+from entry import Entry
+from utils import today
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s"
 )
 
-FOOD_CSV = Path("food.csv")
-ACTIVITIES_CSV = Path("activities.csv")
-
-
-def today() -> str:
-    return datetime.now().strftime("%Y-%m-%d")
-
-
-@dataclass
-class Entry:
-    description: str
-    calories: int
-    date: str = field(default_factory=today)
-
 
 def append_entry(filename: Path, entry: Entry) -> None:
-    with open(filename, "a") as f:
-        f.write(f"{entry.date},{entry.description},{entry.calories}\n")
-    logging.info(
-        f"Appended to {filename}: {entry.description} ({entry.calories} kcal) on {entry.date}"
-    )
+    with open(filename, "a", newline="") as csvfile:
+        writer = csv.DictWriter(csvfile, fieldnames=["date", "description", "calories"])
+        writer.writerow(
+            {
+                "date": entry.date,
+                "description": entry.description,
+                "calories": entry.calories,
+            }
+        )
+
+    logging.info(f"Appended to {filename}: {entry}")
 
 
 def read_entries(filename: Path) -> Iterator[Entry]:
-    with open(filename) as f:
-        for line in f:
-            parts = line.strip().split(",")
-            yield Entry(description=parts[1], calories=int(parts[2]), date=parts[0])
+    with open(filename, newline="") as csvfile:
+        reader = csv.DictReader(csvfile)
+        for row in reader:
+            yield Entry(
+                description=row["description"],
+                calories=int(row["calories"]),
+                date=row["date"],
+            )
 
 
 def run_day_summary(date: str) -> None:
@@ -53,8 +52,8 @@ def run_day_summary(date: str) -> None:
 
 
 def main() -> None:
-    append_entry(FOOD_CSV, Entry("Banana", 100))
-    append_entry(ACTIVITIES_CSV, Entry("Running", 300))
+    append_entry(FOOD_CSV, Entry(description="Banana", calories=100))
+    append_entry(ACTIVITIES_CSV, Entry(description="Running", calories=300))
     run_day_summary(today())
 
 
