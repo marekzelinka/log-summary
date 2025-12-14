@@ -1,20 +1,24 @@
+from dataclasses import dataclass, field
 from datetime import datetime
 
 
-def log_food(item: str, calories: int, date: str | None = None) -> None:
-    if date is None:
-        date = datetime.now().strftime("%Y-%m-%d")
-    with open("food.csv", "a") as f:
-        f.write(f"{date},{item},{calories}\n")
-    print(f"Appended food: {item} ({calories} kcal) on {date}")
+def today() -> str:
+    return datetime.now().strftime("%Y-%m-%d")
 
 
-def log_activity(activity: str, calories_burned: int, date: str | None = None) -> None:
-    if date is None:
-        date = datetime.now().strftime("%Y-%m-%d")
-    with open("activities.csv", "a") as f:
-        f.write(f"{date},{activity},{calories_burned}\n")
-    print(f"Appended activity: {activity} ({calories_burned} kcal) on {date}")
+@dataclass
+class Entry:
+    description: str
+    calories: int
+    date: str = field(default_factory=today)
+
+
+def append_entry(filename: str, entry: Entry) -> None:
+    with open(filename, "a") as f:
+        f.write(f"{entry.date},{entry.description},{entry.calories}\n")
+    print(
+        f"Appended entry: {entry.description} ({entry.calories} kcal) on {entry.date}"
+    )
 
 
 def run_day_summary(date: str) -> None:
@@ -48,6 +52,6 @@ def run_day_summary(date: str) -> None:
     print(f"  ⚖️  Net:       {net} kcal")
 
 
-log_food("Banana", 100)
-log_activity("Running", 300)
-run_day_summary(datetime.now().strftime("%Y-%m-%d"))
+append_entry("food.csv", Entry("Banana", 100))
+append_entry("activities.csv", Entry("Running", 300))
+run_day_summary(today())
