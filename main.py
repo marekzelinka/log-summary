@@ -1,4 +1,3 @@
-import os
 from datetime import datetime
 
 
@@ -20,23 +19,23 @@ def log_activity(activity: str, calories_burned: int, date: str | None = None) -
 
 def run_day_summary(date: str) -> None:
     food: list[int] = []
-    if os.path.exists("food.csv"):
+    try:
         with open("food.csv") as f:
             for line in f:
                 parts = line.strip().split(",")
                 if parts[0] == date:
                     food.append(int(parts[2]))
-    else:
+    except FileNotFoundError:
         print("Could not read food.csv")
 
     activity: list[int] = []
-    if os.path.exists("activities.csv"):
+    try:
         with open("activities.csv") as f:
             for line in f:
                 parts = line.strip().split(",")
                 if parts[0] == date:
                     activity.append(int(parts[2]))
-    else:
+    except FileNotFoundError:
         print("Could not read activities.csv")
 
     food_total = sum(food)
