@@ -2,7 +2,7 @@ import os
 from datetime import datetime
 
 
-def log_food(item, calories, date=None):
+def log_food(item: str, calories: int, date: str | None = None) -> None:
     if date is None:
         date = datetime.now().strftime("%Y-%m-%d")
     with open("food.csv", "a") as f:
@@ -10,18 +10,16 @@ def log_food(item, calories, date=None):
     print(f"Appended food: {item} ({calories} kcal) on {date}")
 
 
-def log_activity(activity, calories_burned, date=None):
+def log_activity(activity: str, calories_burned: int, date: str | None = None) -> None:
     if date is None:
-        from datetime import datetime
-
         date = datetime.now().strftime("%Y-%m-%d")
     with open("activities.csv", "a") as f:
         f.write(f"{date},{activity},{calories_burned}\n")
     print(f"Appended activity: {activity} ({calories_burned} kcal) on {date}")
 
 
-def run_day_summary(date):
-    food = []
+def run_day_summary(date: str) -> None:
+    food: list[int] = []
     if os.path.exists("food.csv"):
         with open("food.csv") as f:
             for line in f:
@@ -31,7 +29,7 @@ def run_day_summary(date):
     else:
         print("Could not read food.csv")
 
-    activity = []
+    activity: list[int] = []
     if os.path.exists("activities.csv"):
         with open("activities.csv") as f:
             for line in f:
