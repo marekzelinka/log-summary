@@ -52,6 +52,11 @@ def run_day_summary(date: str) -> None:
     print(f"  ⚖️  Net:       {net} kcal")
 
 
-append_entry(FOOD_CSV, Entry("Banana", 100))
-append_entry(ACTIVITIES_CSV, Entry("Running", 300))
-run_day_summary(today())
+def main() -> None:
+    append_entry(FOOD_CSV, Entry("Banana", 100))
+    append_entry(ACTIVITIES_CSV, Entry("Running", 300))
+    run_day_summary(today())
+
+
+if __name__ == "__main__":
+    main()
