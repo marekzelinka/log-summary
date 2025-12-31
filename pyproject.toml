@@ -1,5 +1,5 @@
 [project]
-name = "fitness-tracker"
+name = "log-summary"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"

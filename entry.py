@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from utils import today
 
 
-@dataclass(frozen=True, kw_only=True)
+@dataclass
 class Entry:
     description: str
     calories: int
